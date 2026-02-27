@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Élégance Steps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Shop Page Styles */
+        .page-header {
+            background-color: var(--secondary-color);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--text-dark);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+
+        .shop-container {
+            display: flex;
+            gap: 40px;
+            padding: 80px 0;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .filter-group h4 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .filter-item input[type="checkbox"] {
+            accent-color: var(--primary-color);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Custom Color Filter */
+        .color-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .color-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-dot:hover,
+        .color-dot.active {
+            border-color: var(--black);
+            transform: scale(1.1);
+        }
+
+        /* Product Grid */
+        .products-area {
+            flex-grow: 1;
+        }
+
+        .shop-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            font-family: var(--font-body);
+            background-color: var(--white);
+            outline: none;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: bottom 0.3s ease;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .action-icon:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .product-title:hover {
+            color: var(--primary-color);
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 10px;
+            background: var(--primary-color);
+            color: var(--white);
+            font-size: 0.8rem;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .page-link:hover,
+        .page-link.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .shop-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .filter-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Élégance <span>Steps</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="far fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header fade-in">
+        <div class="container">
+            <h1>Shop Collection</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Shop</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Content -->
+    <main class="container shop-container">
+        <!-- Sidebar -->
+        <aside class="sidebar fade-in">
+            <div class="filter-group">
+                <h4>Categories <i class="fas fa-chevron-down"></i></h4>
+                <div class="filter-list">
+                    <label class="filter-item">
+                        <input type="checkbox" checked> All Shoes
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> Classic Heels
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> Elegant Pumps
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> Strappy Sandals
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> Bridal Collection
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range <i class="fas fa-chevron-down"></i></h4>
+                <div class="filter-list">
+                    <label class="filter-item">
+                        <input type="checkbox"> Under $100
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> $100 - $150
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> $150 - $200
+                    </label>
+                    <label class="filter-item">
+                        <input type="checkbox"> Over $200
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Color <i class="fas fa-chevron-down"></i></h4>
+                <div class="color-filter">
+                    <div class="color-dot" style="background-color: #f5f5dc;" title="Beige"></div>
+                    <div class="color-dot" style="background-color: #ffb6c1;" title="Blush Pink"></div>
+                    <div class="color-dot" style="background-color: #fffff0;" title="Ivory"></div>
+                    <div class="color-dot" style="background-color: #000000;" title="Black"></div>
+                    <div class="color-dot" style="background-color: #c0c0c0;" title="Silver"></div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Size <i class="fas fa-chevron-down"></i></h4>
+                <div class="filter-list" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <a href="#" class="btn-outline" style="padding: 5px; text-align: center; border-radius: 5px;">5</a>
+                    <a href="#" class="btn-outline"
+                        style="padding: 5px; text-align: center; border-radius: 5px; background: var(--primary-color); color: white;">6</a>
+                    <a href="#" class="btn-outline" style="padding: 5px; text-align: center; border-radius: 5px;">7</a>
+                    <a href="#" class="btn-outline" style="padding: 5px; text-align: center; border-radius: 5px;">8</a>
+                    <a href="#" class="btn-outline" style="padding: 5px; text-align: center; border-radius: 5px;">9</a>
+                    <a href="#" class="btn-outline" style="padding: 5px; text-align: center; border-radius: 5px;">10</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="products-area">
+            <div class="shop-toolbar fade-in">
+                <p>Showing 1-9 of 36 results</p>
+                <select class="sort-select">
+                    <option>Sort by Popularity</option>
+                    <option>Sort by Newness</option>
+                    <option>Sort by Price: Low to High</option>
+                    <option>Sort by Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card fade-in">
+                    <span class="badge">New</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=800&auto=format&fit=crop"
+                            alt="Classic Nude Stiletto">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Classic Nude Stiletto</a>
+                        <div class="product-price">$120.00</div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515281239448-2abe32974412?q=80&w=800&auto=format&fit=crop"
+                            alt="Bridal Ivory Heels">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Bridal Ivory Heels</a>
+                        <div class="product-price">$185.00</div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1620242270081-4b13689456fd?q=80&w=800&auto=format&fit=crop"
+                            alt="Blush Pink Pumps">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Blush Pink Pumps</a>
+                        <div class="product-price">$110.00</div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card fade-in">
+                    <span class="badge" style="background: var(--black)">Sale</span>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603222300063-44f2cdbd9bf6?q=80&w=800&auto=format&fit=crop"
+                            alt="Beige Strappy Sandals">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Beige Strappy Sandals</a>
+                        <div class="product-price"><span
+                                style="text-decoration: line-through; color: var(--text-light); font-size: 0.9rem; margin-right: 10px;">$150.00</span>$115.00
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra products to show layout... -->
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=800&auto=format&fit=crop"
+                            alt="Black Suede Heels">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Black Suede Heels</a>
+                        <div class="product-price">$135.00</div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581404179788-cb94ee2e51bb?q=80&w=800&auto=format&fit=crop"
+                            alt="Classic Rose Gold">
+                        <div class="product-actions">
+                            <a href="#" class="action-icon" title="Add to Wishlist"><i class="far fa-heart"></i></a>
+                            <a href="product.html" class="action-icon" title="View Details"><i
+                                    class="fas fa-eye"></i></a>
+                            <a href="#" class="action-icon" title="Add to Cart"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="stars" style="color: #ffd700; font-size: 0.8rem; margin-bottom: 5px;">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <a href="product.html" class="product-title">Classic Rose Gold</a>
+                        <div class="product-price">$145.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination fade-in">
+                <a href="#" class="page-link"><i class="fas fa-chevron-left"></i></a>
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="logo" style="margin-bottom: 20px;">Élégance <span>Steps</span></h3>
+                    <p>Elevating your style with premium, sophisticated, and comfortable footwear designed for the
+                        modern woman.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary-color); width: 20px;"></i> 123
+                            Fashion Blvd, NY</li>
+                        <li><i class="fas fa-phone" style="color: var(--primary-color); width: 20px;"></i> +1 (555)
+                            123-4567</li>
+                        <li><i class="fas fa-envelope" style="color: var(--primary-color); width: 20px;"></i>
+                            hello@elegancesteps.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Élégance Steps. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Interactive Filters logic for shop
+        document.querySelectorAll('.filter-group h4').forEach(header => {
+            header.addEventListener('click', () => {
+                const list = header.nextElementSibling;
+                const icon = header.querySelector('i');
+                if (list.style.display === 'none') {
+                    list.style.display = list.classList.contains('color-filter') ? 'flex' : 'block';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    list.style.display = 'none';
+                    icon.style.transform = 'rotate(-90deg)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Élégance Steps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-hero {
+            height: 60vh;
+            min-height: 400px;
+            background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.8)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 4rem;
+            color: var(--black);
+        }
+
+        .story-section {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image img {
+            border-radius: 10px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .story-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .mission-vision {
+            background-color: var(--background-color);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .mv-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .mv-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .mv-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .mv-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+
+            .story-section,
+            .mv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-image::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Élégance <span>Steps</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="about-hero fade-in">
+        <div class="container">
+            <h1>Our Story</h1>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section class="container story-section">
+        <div class="story-image fade-in">
+            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1000&auto=format&fit=crop"
+                alt="The design process">
+        </div>
+        <div class="story-content fade-in">
+            <h2>Empowerment Through Style</h2>
+            <p>Founded in 2026, Élégance Steps was born from a simple belief: that a woman should never have to choose
+                between elegance and comfort. We noticed a gap in the luxury footwear market—shoes were either beautiful
+                but painful, or comfortable but lacking sophistication.</p>
+            <p>Our founder, an experienced shoe designer, set out to revolutionize the stiletto. By combining
+                traditional Italian craftsmanship with modern orthopedic science, we create heels that support your
+                arch, cushion your sole, and look absolutely stunning.</p>
+            <p>Every pair of Élégance Steps is a testament to confidence. When you feel comfortable, you walk taller,
+                and you conquer the room.</p>
+        </div>
+    </section>
+
+    <!-- Mission and Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <h2 class="section-title fade-in">Our Core Values</h2>
+
+            <div class="mv-grid">
+                <div class="mv-card fade-in">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Our Mission</h3>
+                    <p>To design and craft premium women's footwear that seamlessly blends breathtaking aesthetics with
+                        uncompromising comfort, empowering women to step into their strength and elegance every single
+                        day.</p>
+                </div>
+                <div class="mv-card fade-in">
+                    <i class="far fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be the globally recognized leader in luxury comfortable footwear, redefining industry
+                        standards and proving that true beauty in fashion should elevate, not restrict, the wearer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Élégance Steps. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
